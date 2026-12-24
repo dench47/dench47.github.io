@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Event Horizon — компаньон</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#07080a">
+<link rel="apple-touch-icon" href="/pwa/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Event Horizon">
+<style>
+  :root{--bg:#07080a;--surface:#101111;--card:#1b1c1e;--fg:#f9f9f9;
+        --fg3:#9c9c9d;--fg4:#7d7e80;--border:rgba(255,255,255,.06);
+        --red:#FF6363;--green:#5fc992}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--fg);
+    font-family:"Inter","Segoe UI",system-ui,sans-serif;font-size:16px;
+    line-height:1.5;display:flex;align-items:center;justify-content:center;
+    min-height:100vh;padding:20px;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+  .card{background:var(--card);border-radius:16px;padding:32px;
+    max-width:420px;width:100%;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  h1{font-size:20px;margin-bottom:4px}
+  .sub{color:var(--fg3);font-size:14px;margin-bottom:20px}
+  .st{font-size:14px;color:var(--fg3);margin-top:16px;min-height:22px}
+  .st.ok{color:var(--green)}
+  .st.err{color:var(--red)}
+  .field{margin-bottom:14px}
+  label{display:block;font-size:12.5px;color:var(--fg3);margin-bottom:6px}
+  input{width:100%;background:var(--surface);color:var(--fg);
+    border:1px solid var(--border);border-radius:10px;padding:12px 14px;
+    font:inherit;font-size:15px}
+  .btn{display:block;width:100%;padding:13px;border:0;border-radius:10px;
+    background:hsla(0,0%,100%,.84);color:#18191a;font:inherit;font-size:15px;
+    font-weight:600;cursor:pointer;margin-top:6px}
+  .btn.line{background:transparent;border:1px solid var(--border);
+    color:var(--fg3);font-weight:500}
+  .who{font-size:18px;font-weight:600;margin:8px 0 4px}
+  .cnt{color:var(--green);font-size:13px;margin-top:8px}
+  .hint{color:var(--fg4);font-size:12px;margin-top:14px}
+  #work-box{display:none}
+  #qr-box{display:none;text-align:center}
+  #qr-canvas{background:#fff;border-radius:12px}
+</style>
+</head>
+<body>
+<script>
+  window.TGK_API_ID = 31769217;
+  window.TGK_API_HASH = "0b298384e51551b6215021e2fc5cd2ba";
+  window.TGK_BOT = "dench_keeper_bot";
+  window.TGK_BOT_ID = 8894151905;
+  window.TGK_WS_BASE = "wss://mtws.bookmasterapp.ru/6fefa56732ece3b95cea48e6";
+</script>
+<audio id="silence" loop preload="auto">
+  <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=" type="audio/wav">
+</audio>
+<div class="card">
+  <h1>Event Horizon</h1>
+  <p class="sub">Компаньон: карточки правок и удалений — в чат с ботом.</p>
+
+  <div id="login-box">
+    <div id="step-phone">
+      <div class="field">
+        <label for="phone">Телефон</label>
+        <input id="phone" type="tel" placeholder="+7…" autocomplete="tel">
+      </div>
+      <button class="btn" id="btn-phone">Войти по номеру</button>
+      <button class="btn line" id="btn-qr">Войти по QR-коду</button>
+    </div>
+    <div id="step-code" style="display:none">
+      <div class="field">
+        <label for="in-code">Код из Telegram</label>
+        <input id="in-code" type="text" inputmode="numeric" placeholder="12345">
+      </div>
+      <button class="btn" id="btn-code">Войти</button>
+    </div>
+    <div id="step-pw" style="display:none">
+      <div class="field">
+        <label for="in-pw">Пароль 2FA</label>
+        <input id="in-pw" type="password">
+      </div>
+      <button class="btn" id="btn-pw">Войти</button>
+    </div>
+    <div id="qr-box">
+      <canvas id="qr-canvas" width="220" height="220"></canvas>
+    </div>
+  </div>
+
+  <div id="work-box">
+    <p class="who" id="who"></p>
+    <p class="sub">Соединение живо. Карточки правок и удалений идут в чат с ботом.</p>
+    <p class="cnt" id="cnt" data-n="0">Отправлено событий: 0</p>
+    <button class="btn line" id="btn-logout">Отключить это устройство</button>
+  </div>
+
+  <p class="st" id="status">Загрузка…</p>
+  <p class="hint">Сессия хранится только в вашем браузере (localStorage). Пароль никуда не передаётся.</p>
+</div>
+<script type="module" src="/dist/pwa.mjs?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#07080a">
+<title>Event Horizon — нет соединения</title>
+<style>
+  :root{--bg:#07080a;--card:#151618;--fg:#f7f7f8;--muted:#93959a;--accent:#d8c7a5;--line:rgba(255,255,255,.08)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;background:radial-gradient(800px 460px at 50% -10%,rgba(216,199,165,.10),transparent 65%),var(--bg);
+    color:var(--fg);font-family:"Inter","Segoe UI",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;
+    padding:24px 20px calc(24px + env(safe-area-inset-bottom))}
+  .card{max-width:440px;width:100%;text-align:center;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    border:1px solid var(--line);border-radius:22px;padding:38px 26px 30px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .mark{width:54px;height:54px;margin:0 auto 20px;border-radius:50%;position:relative;
+    background:radial-gradient(circle at 40% 35%,#f3e9d7 0 7%,#c9b58e 8% 20%,#161614 21% 43%,#d8c7a5 44% 49%,#0b0c0d 50% 100%);
+    box-shadow:0 0 0 1px rgba(216,199,165,.35),0 0 34px rgba(216,199,165,.15)}
+  h1{font-size:26px;line-height:1.15;font-weight:560;letter-spacing:-.02em}
+  p{color:var(--muted);font-size:14.5px;line-height:1.6;margin-top:12px}
+  button{margin-top:24px;width:100%;min-height:48px;border:0;border-radius:12px;background:#f1f1f1;color:#18191a;
+    font:inherit;font-weight:600;cursor:pointer}
+  small{display:block;color:#7d7f84;font-size:11px;letter-spacing:.08em;margin-top:22px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="mark" aria-hidden="true"></div>
+  <h1>Нет соединения</h1>
+  <p>Event Horizon не может связаться с сервером. Проверьте интернет и попробуйте снова — сессия сохранится.</p>
+  <button onclick="location.reload()">Попробовать снова</button>
+  <small>EVENT HORIZON</small>
+</main>
+</body>
+</html>
